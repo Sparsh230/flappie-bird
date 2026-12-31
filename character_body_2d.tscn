@@ -1,0 +1,37 @@
+[gd_scene format=3 uid="uid://d30ebo7uakvax"]
+
+[ext_resource type="Script" uid="uid://bss4mgihbqfdc" path="res://character_body_2d.gd" id="1_ghijl"]
+[ext_resource type="Texture2D" uid="uid://o02wculf67a1" path="res://bird2.png" id="1_ij6vw"]
+[ext_resource type="Texture2D" uid="uid://dw6h5evk76kat" path="res://bird3.png" id="2_ghijl"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_syeco"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_ij6vw")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_ghijl")
+}, {
+"duration": 1.0,
+"texture": ExtResource("1_ij6vw")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_pyh1d"]
+radius = 23.0
+height = 54.0
+
+[node name="CharacterBody2D" type="CharacterBody2D" unique_id=30642386]
+script = ExtResource("1_ghijl")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1697660192]
+sprite_frames = SubResource("SpriteFrames_syeco")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=426292319]
+position = Vector2(0, 1)
+rotation = 1.5707964
+shape = SubResource("CapsuleShape2D_pyh1d")
